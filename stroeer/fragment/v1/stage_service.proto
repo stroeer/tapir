@@ -16,6 +16,10 @@ service StageService {
        ############################################################################
        Get single stages by requesting them via well-known ids, e.g. "schlagzeilen" or "meistgelesen".
 
+       REST: GET /v1/fragment/stages/{ids} takes the ids as one path segment, comma-separated.
+       GET /v1/fragment/stages?ids=...&ids=... takes them as query parameters, which also allows
+       ids containing slashes, e.g. a section path like "/sport/fussball/".
+
        ############################################################################
        # Status/Error scenario's
        ############################################################################
@@ -42,7 +46,10 @@ service StageService {
        cacheable: no
      **/
   rpc GetStages(GetStagesRequest) returns (GetStagesResponse) {
-    option (google.api.http) = {get: "/v1/fragment/stages/{ids}"};
+    option (google.api.http) = {
+      get: "/v1/fragment/stages/{ids}"
+      additional_bindings: {get: "/v1/fragment/stages"}
+    };
   }
 
   // request data to render Article Companions as individual html for esi integration on ArticlePages
